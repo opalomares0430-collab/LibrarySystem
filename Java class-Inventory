@@ -1,0 +1,85 @@
+package portfolioProject;
+
+import java.util.ArrayList;
+
+public class Inventory {
+
+    private ArrayList<Book> mainInventory;
+    private ArrayList<Book> borrowedBooks;
+
+    public Inventory() {
+        mainInventory = new ArrayList<Book>();
+        borrowedBooks = new ArrayList<Book>();
+    }
+
+    public void addBook(Book book) {
+        mainInventory.add(book);
+        System.out.println("Book added to the library.");
+    }
+
+    public void borrowBook(int id) {
+        try {
+            for (Book book : mainInventory) {
+                if (book.getId() == id) {
+                    mainInventory.remove(book);
+                    borrowedBooks.add(book);
+                    System.out.println("Book successfully borrowed.");
+                    return;
+                }
+            }
+
+            System.out.println("Book was not found or is already borrowed.");
+
+        } catch (Exception e) {
+            System.out.println("Error borrowing book: " + e.getMessage());
+        }
+    }
+
+    public void returnBook(int id) {
+        try {
+            for (Book book : borrowedBooks) {
+                if (book.getId() == id) {
+                    borrowedBooks.remove(book);
+                    mainInventory.add(book);
+                    System.out.println("Book successfully returned.");
+                    return;
+                }
+            }
+
+            System.out.println("Book is not in the borrowed list.");
+
+        } catch (Exception e) {
+            System.out.println("Error returning book: " + e.getMessage());
+        }
+    }
+
+    public void printAll() {
+        if (mainInventory.isEmpty()) {
+            System.out.println("No books are currently available.");
+        } else {
+            System.out.println("Available Books:");
+            for (Book book : mainInventory) {
+                book.printBookInfo();
+            }
+        }
+    }
+
+    public void searchByTitle(String title) {
+        boolean found = false;
+
+        for (Book book : mainInventory) {
+            if (book.getTitle().toLowerCase().contains(title.toLowerCase())) {
+                book.printBookInfo();
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No matching book found.");
+        }
+    }
+
+    public int getMainInventoryCount() {
+        return mainInventory.size();
+    }
+}
